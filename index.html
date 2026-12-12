@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo feria navideña</title>
+<meta name="description" content="Productos y precios de mi puesto en la feria navideña.">
+<meta property="og:title" content="Catálogo feria navideña">
+<meta property="og:description" content="Mira los productos, precios y stock de mi puesto.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f4a35">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre y directo, como el cartel pintado de un puesto de feria
+   IDEA: un puesto navideño: toldo a rayas, mostrador verde pino, etiquetas de precio colgando
+   PICTURE: la grilla de productos con etiquetas doradas bajo el toldo rojo y blanco
+   COLOUR+TYPE: rojo navidad, verde pino, dorado; Lilita One para títulos, Nunito para texto
+   LAYOUT: toldo, mostrador con título y buscador, grilla; admin: resumen, lista editable, editor en hoja */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--card:light-dark(#ffffff,#17211c);--ink:light-dark(#1b1b1b,#f2efe9);--mute:light-dark(#646464,#a7b2ab);--line:light-dark(#e6e2dc,#2a3630);--red:light-dark(#c8102e,#e23a52);--pine:light-dark(#0f4a35,#123f2e);--gold:#f4b532;--soft:light-dark(#f5f2ee,#1d2924)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:800}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn.g{background:var(--pine);border-color:var(--pine);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.awn{height:30px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,#fff 44px 88px)}
+.awn::after{content:"";display:block;position:relative;top:30px;height:18px;background:radial-gradient(circle at 22px 0,var(--red) 20px,transparent 21px) 0 0/88px 18px repeat-x,radial-gradient(circle at 22px 0,#fff 20px,transparent 21px) 44px 0/88px 18px repeat-x}
+.top{background:var(--pine);color:#fff;padding:40px max(5vw,16px) 26px}
+.top .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(32px,6vw,52px)}
+.top p{margin:6px 0 0;opacity:.85}
+.srch{flex:1 1 260px;max-width:380px;min-height:46px;border-radius:14px;border:0;padding:0 16px;font-size:16px;background:#fff;color:#1b1b1b}
+.abar{max-width:1240px;margin:16px auto 0;display:flex;flex-wrap:wrap;gap:8px}
+.abar .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
+.abar .btn.p{background:var(--gold);border-color:var(--gold);color:#1b1b1b}
+.chips{max-width:1240px;margin:18px auto 0;display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+
+
+main{padding:0 max(5vw,16px) 48px}
+.wrap{max-width:1240px;margin:auto}
+.note{margin:14px 0 0;color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:22px;margin-top:12px}
+.card{position:relative;display:flex;flex-direction:column;text-align:start;padding:0;border:1.5px solid var(--line);border-radius:18px;background:var(--card);overflow:visible;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.ph{aspect-ratio:1;border-radius:16px 16px 0 0;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph svg{width:46%;height:auto}
+.tag{position:absolute;top:12px;right:-8px;background:var(--gold);color:#1b1b1b;font:20px "Lilita One",sans-serif;padding:6px 12px 6px 22px;border-radius:6px 10px 10px 6px;transform:rotate(-5deg);box-shadow:0 4px 10px rgba(0,0,0,.18);white-space:nowrap}
+.tag::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--card)}
+.nm{padding:12px 14px 2px;font-weight:800;line-height:1.3}
+.st{padding:0 14px 14px;font-size:14px;color:var(--pine);font-weight:700}
+:root .st{color:light-dark(#0f4a35,#6fd3a4)}
+.st.low{color:var(--red)}
+.card.out{opacity:.55}.card.out .st{color:var(--mute)}
+.empty{grid-column:1/-1;padding:40px 20px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:18px}
+.foot{margin-top:36px;font-size:14px;color:var(--mute);text-align:center}
+
+
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.k{background:var(--soft);border-radius:14px;padding:12px 14px}
+.k b{display:block;font:26px "Lilita One",sans-serif;white-space:nowrap}
+.k span{font-size:13px;color:var(--mute)}
+.k.hi{background:var(--pine);color:#fff}.k.hi span{color:#d5eadf}
+.alist{margin-top:18px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);background:var(--card)}
+.row:first-child{border-top:0}
+.row .th{width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.row .th img{width:100%;height:100%;object-fit:cover}.row .th svg{width:60%}
+.row small{display:block;color:var(--mute);font-size:13px}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--soft);margin-right:6px}
+.badge.on{background:var(--pine);color:#fff}
+.stk{display:flex;align-items:center;gap:4px}
+.stk button,.mini{min-width:40px;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:800}
+.stk span{min-width:28px;text-align:center;font-weight:800}
+.pr{font:20px "Lilita One",sans-serif;white-space:nowrap;text-align:right}
+.acts{display:flex;gap:6px}
+@media(max-width:640px){.row{grid-template-columns:56px minmax(0,1fr) auto}.row .stk{grid-column:2}.row .acts{grid-column:2/4;justify-content:flex-start}.row .pr{grid-row:1;grid-column:3}}
+
+
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:0}
+@media(min-width:700px){.ov{align-items:center;padding:24px}}
+.sheet{background:var(--card);width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px}
+@media(min-width:700px){.sheet{border-radius:22px}}
+.sheet h2{font-size:30px;margin-bottom:12px}
+.dimg{aspect-ratio:1;max-height:52vh;width:100%;border-radius:16px;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.dimg img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto}
+.thumbs button{flex:none;width:64px;height:64px;padding:0;border-radius:10px;overflow:hidden;border:2px solid var(--line);background:var(--soft)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.dprice{font:36px "Lilita One",sans-serif;color:var(--red);margin:10px 0 0}
+.feat{padding-left:20px;margin:8px 0}
+.fld{display:block;margin-top:12px;font-weight:700;font-size:14px}
+.fld input,.fld select,.fld textarea{display:block;width:100%;margin-top:4px;min-height:44px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;font-weight:400}
+.fld textarea{min-height:84px;resize:vertical}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:700}
+.chk input{width:22px;height:22px}
+.status{margin:10px 0 0;font-size:14px;color:var(--pine);min-height:1.4em}
+:root .status{color:light-dark(#0f4a35,#6fd3a4)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.bar .sp{flex:1}
+.photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.photos .pt{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;background:var(--soft)}
+.photos .pt img{width:100%;height:100%;object-fit:cover}
+.photos .pt button{position:absolute;top:2px;right:2px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-weight:800}
+.addph{width:84px;height:84px;border-radius:12px;border:2px dashed var(--line);background:none;font-weight:800;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:30;font-weight:700;max-width:90vw}
+
+.ph img{background:#fff}
+</style></head><body>
+<div class="awn" aria-hidden="true"></div>
+<header class="top">
+  <div class="in">
+    <div><h1 id="tname">Feria navideña</h1><p id="tsub">Productos disponibles y precios</p></div>
+    <input class="srch" id="q" type="search" placeholder="Buscar producto…" aria-label="Buscar producto">
+  </div>
+</header>
+<main><div class="wrap">
+  <div class="chips" id="chips" role="toolbar" aria-label="Categorías"></div>
+  <div class="grid" id="grid" aria-live="polite"><div class="empty">Cargando catálogo…</div></div>
+  <p class="foot" id="foot">Precios en pesos chilenos.</p>
+</div></main>
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clp=n=>'$'+Math.round(Number(n)||0).toLocaleString('es-CL');
+const okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u)?u:'';
+const CATS=['Tecnología','Audio','Computación','Cables y carga','Juguetes y bloques','Hogar','Otros'];
+const GIFT='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="26" width="48" height="32" rx="4" fill="#c8102e"/><rect x="5" y="18" width="54" height="11" rx="3" fill="#e23a52"/><rect x="28" y="18" width="8" height="40" fill="#f4b532"/><path d="M32 18c-6-10-18-8-14-1 2 3 9 3 14 1zm0 0c6-10 18-8 14-1-2 3-9 3-14 1z" fill="#f4b532"/></svg>';
+let P=[],cfg={},fecha='',q='',cat='Todas';
+const pics=p=>(Array.isArray(p.fotos)?p.fotos:[]).map(okImg).filter(Boolean);
+const stockTxt=n=>n>0?(n<=2?`¡Quedan ${n}!`:`${n} disponibles`):'Agotado';
+const match=p=>(cat==='Todas'||p.categoria===cat)&&(!q||((p.nombre||'')+' '+(p.descripcion||'')+' '+(p.modelo||'')).toLowerCase().includes(q));
+function render(){
+  $('#tname').textContent=cfg.nombre||'Feria navideña';
+  $('#tsub').textContent=cfg.sub||'Productos disponibles y precios';
+  if(cfg.nombre)document.title=cfg.nombre+' · Catálogo';
+  const cats=['Todas',...CATS.filter(c=>P.some(p=>p.categoria===c))];
+  if(!cats.includes(cat))cat='Todas';
+  $('#chips').innerHTML=cats.length>2?cats.map(c=>`<button class="chip" data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join(''):'';
+  const list=P.filter(match).sort((a,b)=>((b.cantidad>0)-(a.cantidad>0))||(a.nombre||'').localeCompare(b.nombre||'','es'));
+  $('#grid').innerHTML=list.length?list.map(p=>{const im=pics(p)[0],n=Number(p.cantidad)||0;
+    return `<button class="card${n>0?'':' out'}" data-open="${esc(p.id)}"><div class="ph">${im?`<img src="${im}" alt="" loading="lazy">`:GIFT}</div><span class="tag">${clp(p.precio)}</span><span class="nm">${esc(p.nombre)}</span><span class="st${n>0&&n<=2?' low':''}">${stockTxt(n)}</span></button>`}).join('')
+    :`<div class="empty">${P.length?'No hay productos que coincidan.':'Todavía no hay productos publicados. ¡Vuelve pronto!'}</div>`;
+  $('#foot').textContent='Precios en pesos chilenos.'+(fecha?' Catálogo actualizado el '+fecha+'.':'');
+}
+function openDetail(id){
+  const p=P.find(x=>x.id===id);if(!p)return;const ims=pics(p),n=Number(p.cantidad)||0,w=String(cfg.wsp||'').replace(/\D/g,'');
+  const feats=(Array.isArray(p.caracteristicas)?p.caracteristicas:[]).filter(Boolean);
+  $('#sheet').innerHTML=`<div class="dimg" id="dimg">${ims[0]?`<img src="${ims[0]}" alt="">`:GIFT}</div>
+   ${ims.length>1?`<div class="thumbs">${ims.map((u,i)=>`<button data-pic="${i}" aria-label="Foto ${i+1}"><img src="${u}" alt=""></button>`).join('')}</div>`:''}
+   <p class="dprice">${clp(p.precio)}</p><h2>${esc(p.nombre)}</h2>
+   <p class="st${n>0&&n<=2?' low':''}" style="padding:0">${stockTxt(n)}${p.modelo?' · Modelo '+esc(p.modelo):''}</p>
+   ${p.descripcion?`<p>${esc(p.descripcion)}</p>`:''}
+   ${feats.length?`<ul class="feat">${feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+   <div class="bar">${w&&n>0?`<a class="btn g" style="display:inline-flex;align-items:center;text-decoration:none" href="https://wa.me/${w}?text=${encodeURIComponent('Hola! Me interesa: '+(p.nombre||'')+' ('+clp(p.precio)+')')}" target="_blank" rel="noopener">Consultar por WhatsApp</a>`:''}<span class="sp"></span><button class="btn" data-a="close">Cerrar</button></div>`;
+  $('#sheet').dataset.pid=id;$('#ov').hidden=false;document.body.style.overflow='hidden';
+}
+function close(){$('#ov').hidden=true;document.body.style.overflow=''}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.cat){cat=t.dataset.cat;render()}
+  else if(t.dataset.open)openDetail(t.dataset.open);
+  else if(t.dataset.pic!=null){const p=P.find(x=>x.id===$('#sheet').dataset.pid),u=p&&pics(p)[+t.dataset.pic];if(u)$('#dimg').innerHTML=`<img src="${u}" alt="">`}
+  else if(t.dataset.a==='close')close()});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+fetch('catalogo.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  P=(Array.isArray(d.productos)?d.productos:[]).filter(p=>p&&p.id);cfg=d.config||{};fecha=d.fecha||'';render();
+}).catch(()=>{$('#grid').innerHTML='<div class="empty">No se pudo cargar el catálogo. Intenta de nuevo en un rato.</div>'});
+}
+</script>
+</body></html>
